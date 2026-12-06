@@ -1,0 +1,57 @@
+{
+  "_comment": "Example gym equipment inventory. Copy to gym_equipment.json (gitignored) and customize for your setup.",
+  "updatedOn": "2026-01-01",
+  "machines": [
+    {
+      "id": "cable_machine",
+      "name": "Dual-Stack Cable Crossover",
+      "stacks": 2,
+      "maxWeightPerStackKg": 70,
+      "pulleys": ["high", "low"],
+      "attachments": ["lat_pulldown_bar", "d_handles", "triceps_rope"],
+      "supports": [
+        "Cable Crossover / Flye",
+        "Seated Cable Row",
+        "Lat Pulldown",
+        "Triceps Pressdown"
+      ]
+    }
+  ],
+  "racksAndStations": [
+    {
+      "id": "squat_rack",
+      "name": "Squat Rack with Pull-Up Bar",
+      "supports": ["Barbell Back Squat", "Barbell Overhead Press", "Pull-Up"]
+    }
+  ],
+  "benches": [
+    {
+      "id": "adjustable_bench",
+      "name": "Adjustable Weight Bench",
+      "positions": ["flat", "incline"],
+      "supports": ["Flat / Incline Bench Press", "Single-Arm Dumbbell Row"]
+    }
+  ],
+  "freeWeights": {
+    "barbells": [
+      {
+        "id": "olympic_bar",
+        "name": "Straight Barbell",
+        "emptyWeightKg": 20,
+        "count": 1
+      }
+    ],
+    "dumbbells": {
+      "type": "adjustable",
+      "minWeightKg": 2,
+      "maxWeightKg": 32,
+      "perDumbbell": true
+    }
+  },
+  "accessories": [
+    {
+      "id": "resistance_bands",
+      "name": "Resistance / Pull-Up Bands"
+    }
+  ]
+}

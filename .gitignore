@@ -1,0 +1,23 @@
+# Private health data & personal configuration
+blood_tests/
+health_data.json
+backups/
+logs/
+doctor_heart_health_slides.html
+gym_equipment.json
+scripts/strength_aliases.json
+.env
+
+# Credentials & caches
+.garminconnect/
+*.key
+*.pem
+scripts/.garmin_exercises_cache.json
+
+# OS, IDE & runtime files
+.DS_Store
+.claude/
+.idea/
+node_modules/
+__pycache__/
+*.pyc

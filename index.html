@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Max — Performance Dashboard</title>
+  <meta name="description" content="Track VO2 Max, heart rate, running stats, and body metrics. Your personal health performance dashboard.">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700;1,9..144,900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Ambient background orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- Header -->
+    <header id="app-header" class="header">
+      <div class="header-brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 16h4l3-8 4 16 4-12 3 4h6" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="logoGrad" x1="4" y1="16" x2="28" y2="16"><stop stop-color="#E8450A"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">Health Max</h1>
+          <p class="header-subtitle" id="headerSubtitle">Performance Dashboard</p>
+        </div>
+      </div>
+      <div class="header-center">
+        <span class="header-name" id="headerName">Athlete</span>
+      </div>
+      <div class="header-actions">
+        <div class="sync-indicator">
+          <span class="sync-dot"></span>
+          <span id="lastSyncTime">Synced just now</span>
+        </div>
+        <select id="timeRangeSelect" class="time-select" aria-label="Select time range">
+          <!-- Dynamically populated -->
+        </select>
+        <button id="btnExport" class="btn btn-ghost" title="Export data as JSON" aria-label="Export data as JSON">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Export
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <main id="dashboard" class="dashboard">
+
+      <!-- Stat Cards -->
+      <section id="stats-grid" class="stats-grid"></section>
+
+      <!-- AI Coaching -->
+      <section class="card coaching-card is-hidden" id="coaching-card">
+        <div class="card-header">
+          <h3>🧠 AI Coaching Assessment <span id="coachingDate" class="badge badge-success coaching-date-badge"></span></h3>
+        </div>
+        <div id="coachingContainer" class="coaching-container"></div>
+      </section>
+
+      <!-- Peak Performance Benchmark -->
+      <section class="card peak-performance-card is-hidden" id="peak-performance-card">
+        <div class="peak-split">
+          <!-- Left side: Peak Run -->
+          <div>
+            <div class="card-header card-header-flush">
+              <h3>🏆 2026 Peak Performance Run</h3>
+              <span class="badge badge-warning-solid">Peak Activity</span>
+            </div>
+            <div class="peak-intro" id="peak-intro">
+              Locks in the maximum intensity athletic performance achieved in 2026 as your benchmark.
+            </div>
+            <div class="peak-grid">
+              <div class="peak-metric">
+                <span class="peak-metric-icon">📏</span>
+                <span class="peak-metric-label">Distance</span>
+                <span class="peak-metric-value" id="peak-distance">—</span>
+              </div>
+              <div class="peak-metric">
+                <span class="peak-metric-icon">⏱️</span>
+                <span class="peak-metric-label">Duration</span>
+                <span class="peak-metric-value" id="peak-duration">—</span>
+              </div>
+              <div class="peak-metric">
+                <span class="peak-metric-icon">⚡</span>
+                <span class="peak-metric-label">Avg Pace</span>
+                <span class="peak-metric-value" id="peak-pace">—</span>
+              </div>
+              <div class="peak-metric">
+                <span class="peak-metric-icon">❤️</span>
+                <span class="peak-metric-label">Avg / Max HR</span>
+                <span class="peak-metric-value" id="peak-hr">—</span>
+              </div>
+              <div class="peak-metric">
+                <span class="peak-metric-icon">👟</span>
+                <span class="peak-metric-label">Avg Cadence</span>
+                <span class="peak-metric-value" id="peak-cadence">—</span>
+              </div>
+              <div class="peak-metric">
+                <span class="peak-metric-icon">🫁</span>
+                <span class="peak-metric-label">Peak VO2 Max</span>
+                <span class="peak-metric-value" id="peak-vo2">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: All-Time Records -->
+          <div class="peak-records">
+            <div class="card-header card-header-flush">
+              <h3>🎯 2026 Training Records & Maximums</h3>
+              <span class="badge badge-success-solid">Records</span>
+            </div>
+            <div class="peak-intro">
+              Your maximum fitness progress achievements and health records established across 2026.
+            </div>
+            <div class="peak-grid">
+              <div class="peak-metric accent-cyan">
+                <span class="peak-metric-icon">🏃‍♂️</span>
+                <span class="peak-metric-label">Max Distance</span>
+                <span class="peak-metric-value" id="record-distance">—</span>
+              </div>
+              <div class="peak-metric accent-purple">
+                <span class="peak-metric-icon">⏱️</span>
+                <span class="peak-metric-label">Max Duration</span>
+                <span class="peak-metric-value" id="record-duration">—</span>
+              </div>
+              <div class="peak-metric accent-orange">
+                <span class="peak-metric-icon">⚡</span>
+                <span class="peak-metric-label">Best Pace</span>
+                <span class="peak-metric-value" id="record-pace">—</span>
+              </div>
+              <div class="peak-metric accent-amber">
+                <span class="peak-metric-icon">🫁</span>
+                <span class="peak-metric-label">Peak VO2 Max</span>
+                <span class="peak-metric-value" id="record-vo2">—</span>
+              </div>
+              <div class="peak-metric accent-pink">
+                <span class="peak-metric-icon">❤️</span>
+                <span class="peak-metric-label">Min Resting HR</span>
+                <span class="peak-metric-value" id="record-hr">—</span>
+              </div>
+              <div class="peak-metric accent-green">
+                <span class="peak-metric-icon">⚖️</span>
+                <span class="peak-metric-label">Min Weight</span>
+                <span class="peak-metric-value" id="record-weight">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row 1: VO2 Max + Heart Rate -->
+      <section class="charts-row">
+        <div class="card chart-card" id="vo2-chart-card">
+          <div class="card-header">
+            <h3>VO2 Max Trend</h3>
+            <span id="vo2Badge" class="badge badge-success">↑ Improving</span>
+          </div>
+          <div class="chart-wrap"><canvas id="vo2Chart"></canvas></div>
+        </div>
+        <div class="card chart-card" id="hr-chart-card">
+          <div class="card-header">
+            <h3>Resting Heart Rate</h3>
+            <span id="hrBadge" class="badge badge-success">↓ Improving</span>
+          </div>
+          <div class="chart-wrap"><canvas id="hrChart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Charts Row 2: Weight + Distance -->
+      <section class="charts-row">
+        <div class="card chart-card" id="weight-chart-card">
+          <div class="card-header">
+            <h3>Weight Trend</h3>
+            <span id="weightBadge" class="badge badge-neutral">—</span>
+          </div>
+          <div class="chart-wrap"><canvas id="weightChart"></canvas></div>
+        </div>
+        <div class="card chart-card" id="distance-chart-card">
+          <div class="card-header">
+            <h3>Running Distance</h3>
+          </div>
+          <div class="chart-wrap"><canvas id="distanceChart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Activity Log -->
+      <section class="card activity-card" id="activity-section">
+        <div class="card-header">
+          <h3>Activity Log</h3>
+          <div class="filter-group" id="filterGroup"></div>
+        </div>
+        <div class="table-wrap">
+          <table id="activityTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Distance</th>
+                <th>Avg HR</th>
+                <th>Pace</th>
+                <th>Duration</th>
+              </tr>
+            </thead>
+            <tbody id="activityBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state is-hidden">
+            <p>No activities match your filter.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Training Zones + Guidelines -->
+      <section class="info-row">
+        <div class="card" id="zones-card">
+          <div class="card-header"><h3>Training Zones</h3></div>
+          <div id="zonesContainer" class="zones-container"></div>
+        </div>
+        <div class="card" id="guidelines-card">
+          <div class="card-header"><h3>Training Guidelines</h3></div>
+          <div id="guidelinesContainer" class="guidelines-container"></div>
+        </div>
+      </section>
+
+      <!-- Strength Training Overview -->
+      <section class="strength-section" id="strength-section">
+        <div class="section-divider-header">
+          <div>
+            <h2 class="section-title">🏋️ Strength Training Overview</h2>
+            <p class="section-subtitle" id="strengthSubtitle">Volume, progression, and muscle balance synced from Garmin Connect</p>
+          </div>
+          <span class="badge badge-neutral" id="strengthPeriodBadge">Latest 7 Days</span>
+        </div>
+
+        <!-- Strength KPI Stat Cards -->
+        <div id="strength-stats-grid" class="stats-grid strength-stats-grid"></div>
+
+        <!-- Strength AI Coaching -->
+        <div class="card coaching-card is-hidden" id="strength-coaching-card">
+          <div class="card-header">
+            <h3>🧠 Strength AI Coaching Assessment <span id="strengthCoachingDate" class="badge badge-success coaching-date-badge"></span></h3>
+          </div>
+          <div id="strengthCoachingContainer" class="coaching-container"></div>
+        </div>
+
+        <!-- Strength Charts Row: Volume Trend + Exercise Progress -->
+        <div class="charts-row">
+          <div class="card chart-card" id="strength-volume-card">
+            <div class="card-header">
+              <h3>Session Volume Trend</h3>
+              <span id="strengthVolumeBadge" class="badge badge-neutral">—</span>
+            </div>
+            <div class="chart-wrap"><canvas id="strengthVolumeChart"></canvas></div>
+          </div>
+          <div class="card chart-card" id="strength-progress-card">
+            <div class="card-header strength-progress-header">
+              <h3>Exercise Progress</h3>
+              <div class="strength-progress-controls">
+                <select id="strengthExerciseSelect" class="exercise-select" aria-label="Select exercise for progress chart"></select>
+                <span id="strengthProgressBadge" class="badge badge-neutral">—</span>
+              </div>
+            </div>
+            <div class="chart-wrap"><canvas id="strengthProgressChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Worked Muscles Map -->
+        <div class="card muscle-map-card" id="muscle-map-card">
+          <div class="card-header muscle-map-header">
+            <div>
+              <h3>💪 Worked Muscles Map</h3>
+              <p class="muscle-map-subtitle" id="muscleMapSubtitle">Primary and secondary muscles worked in the selected period</p>
+            </div>
+            <span id="muscleMapBadge" class="badge badge-neutral">—</span>
+          </div>
+          <div class="muscle-map-body">
+            <div class="muscle-map-stage" id="muscleMapStage"></div>
+            <div class="muscle-map-sidebar">
+              <div class="muscle-legend">
+                <span class="muscle-legend-item"><span class="muscle-dot muscle-dot-primary"></span>Primary Muscles</span>
+                <span class="muscle-legend-item"><span class="muscle-dot muscle-dot-secondary"></span>Secondary Muscles</span>
+                <span class="muscle-legend-item"><span class="muscle-dot muscle-dot-untargeted"></span>Untargeted</span>
+              </div>
+              <div class="muscle-breakdown" id="muscleMapBreakdown"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Muscle Group Balance + Exercise PRs -->
+        <div class="info-row">
+          <div class="card" id="muscle-balance-card">
+            <div class="card-header">
+              <h3>Muscle Group Balance</h3>
+              <span id="muscleBalanceBadge" class="badge badge-neutral">Sets</span>
+            </div>
+            <div id="muscleBalanceContainer" class="zones-container"></div>
+          </div>
+          <div class="card" id="strength-prs-card">
+            <div class="card-header">
+              <h3>Exercise Personal Bests</h3>
+              <span id="strengthPrsBadge" class="badge badge-success-solid">PRs</span>
+            </div>
+            <div id="strengthPrsContainer" class="strength-prs-grid"></div>
+          </div>
+        </div>
+
+        <!-- Strength Session Log -->
+        <div class="card activity-card" id="strength-log-card">
+          <div class="card-header">
+            <h3>Strength Session Log</h3>
+            <div class="filter-group" id="strengthFilterGroup"></div>
+          </div>
+          <div class="table-wrap">
+            <table id="strengthTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Session</th>
+                  <th>Exercises &amp; Sets</th>
+                  <th>Sets / Reps</th>
+                  <th>Volume</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody id="strengthBody"></tbody>
+            </table>
+            <div id="strengthEmptyState" class="empty-state is-hidden">
+              <p>No strength sessions match your filter for this period.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toastContainer" class="toast-container"></div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" integrity="sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "_comment": "Example exercise alias mappings. Copy to scripts/strength_aliases.json (gitignored) and customize with your own shorthand.",
+  "aliases": {
+    "deadlift": {
+      "category": "DEADLIFT",
+      "name": null,
+      "display": "Deadlift"
+    },
+    "incline db press": {
+      "category": "BENCH_PRESS",
+      "name": "INCLINE_DUMBBELL_BENCH_PRESS",
+      "display": "Incline Dumbbell Bench Press"
+    },
+    "pull up": {
+      "category": "PULL_UP",
+      "name": "PULL_UP",
+      "display": "Pull Up"
+    },
+    "squat": {
+      "category": "SQUAT",
+      "name": "SQUAT",
+      "display": "Squat"
+    },
+    "triceps pushdown": {
+      "category": "TRICEPS_EXTENSION",
+      "name": "TRICEPS_PRESSDOWN",
+      "display": "Triceps Pressdown"
+    }
+  }
+}
